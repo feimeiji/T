@@ -4,26 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="SamBoom（三爆搜索）——致敬 Galaxy Note 7 传奇烟花艺术的讽刺搜索引擎，内置 One UI 高温模式与 8 款全屏软件。" />
-  <title>SamBoom一下，电池爆炸</title>
+  <meta name="description" content="Yendex（三爆搜索）——Yandex 风格讽刺三星 Note 7 爆炸的搜索引擎，内置全新重构的独一无二 One UI 7.0 桌面模式。" />
+  <title>Yendex — Note 7 防爆搜索</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    :root {
-      color-scheme: light;
-      --text: #202124;
-      --muted: #6b7280;
-      --line: #e8eaed;
-      --sam-blue: #1428A0;
-      --boom-red: #dc2626;
-      --shadow: 0 2px 12px rgba(20, 40, 160, 0.12);
-    }
     * { box-sizing: border-box; }
     html, body { min-height: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: #fff;
-      color: var(--text);
+      background: #ffffff;
+      color: #18181b;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
       display: flex;
       flex-direction: column;
@@ -32,504 +23,397 @@
     a { color: inherit; text-decoration: none; }
     button, input, textarea { font: inherit; }
 
-    .top-links {
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding: 0 24px;
-      color: var(--muted);
-      font-size: 12px;
-      white-space: nowrap;
-      overflow-x: auto;
-    }
-    .top-links a:hover, .footer a:hover { color: #1428A0; }
-
-    .toolbar {
-      min-height: 60px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 24px;
-      flex-wrap: wrap;
-    }
-    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .toolbar-button {
-      min-height: 36px;
-      border: 0;
-      border-radius: 999px;
-      padding: 0 18px;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
-    }
-    .toolbar-button:hover, .temp-button:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-      filter: brightness(1.05);
-    }
-    .boom-ai-btn { background: linear-gradient(135deg, #f97316, #dc2626); }
-    .apps-button { background: linear-gradient(135deg, #1428A0, #2563eb); }
-    .temp-button {
-      height: 36px;
-      padding: 0 14px;
-      border: 0;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #fef08a, #f97316);
-      color: #7c2d12;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform .16s ease, box-shadow .16s ease;
-    }
-
-    .home-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: clamp(50px, 9vh, 100px) 20px 56px;
-    }
-    .sam-logo {
-      margin: 0 0 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: clamp(44px, 7.5vw, 64px);
-      line-height: 1;
-      font-weight: 900;
-      letter-spacing: -2px;
-      user-select: none;
-    }
-    .sam-blue { color: #1428A0; }
-    .sam-boom { color: #dc2626; }
-
-    .search-form {
-      width: min(650px, 100%);
-      height: 46px;
+    /* ---------- Yandex 风格黄色搜索框 ---------- */
+    .yandex-bar {
+      width: min(720px, 100%);
+      height: 48px;
       display: flex;
       align-items: stretch;
-      border: 2px solid #c4c7ce;
-      border-radius: 12px;
+      border: 3px solid #ffcc00;
+      border-radius: 14px;
+      background: #fff;
       overflow: hidden;
-      background: #fff;
-      transition: border-color .18s ease, box-shadow .18s ease;
+      box-shadow: 0 4px 18px rgba(255, 204, 0, 0.18);
+      transition: box-shadow .18s ease;
     }
-    .search-form:hover, .search-form:focus-within {
-      border-color: #1428A0;
-      box-shadow: 0 4px 14px rgba(20, 40, 160, 0.14);
+    .yandex-bar:focus-within {
+      box-shadow: 0 6px 24px rgba(255, 204, 0, 0.34);
     }
-    .search-input-wrap { flex: 1; display: flex; align-items: center; padding: 0 14px; min-width: 0; }
-    .search-input { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; color: #202124; font-size: 15px; min-width: 0; }
-    .search-input::placeholder { color: #9aa0a6; }
-    .sam-submit-btn {
-      width: 112px;
-      flex: 0 0 112px;
+    .yandex-btn {
+      width: 96px;
+      flex: 0 0 96px;
       border: 0;
-      background: linear-gradient(135deg, #1428A0, #2563eb);
-      color: #fff;
-      font-size: 14px;
+      background: #ffcc00;
+      color: #111827;
       font-weight: 800;
+      font-size: 14px;
       cursor: pointer;
-      transition: filter .16s ease;
+      transition: background .16s ease;
     }
-    .sam-submit-btn:hover { filter: brightness(1.1); }
+    .yandex-btn:hover { background: #f5c400; }
 
-    .quick-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .quick-link {
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 15px;
-      border: 1px solid #eceef2;
-      border-radius: 8px;
-      background: #fff;
-      color: #4e535b;
-      font-size: 13px;
-      transition: all .16s ease;
+    /* ---------- One UI 7.0 全新独创暗夜/曲屏美学 ---------- */
+    @keyframes onePulseGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(59, 130, 246, 0.25), 0 0 48px rgba(239, 68, 68, 0.12); }
+      50%      { box-shadow: 0 0 36px rgba(239, 68, 68, 0.32), 0 0 64px rgba(59, 130, 246, 0.22); }
     }
-    .quick-link:hover { background: #eff6ff; border-color: #93c5fd; color: #1428A0; transform: translateY(-1px); }
+    .oneui-glow { animation: onePulseGlow 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .oneui-glow { animation: none !important; } }
 
-    @keyframes oneUiFlow {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .oneui-flow-btn {
-      background: linear-gradient(120deg, #dbeafe 0%, #ffedd5 38%, #fee2e2 70%, #bfdbfe 100%);
-      background-size: 260% 260%;
-      animation: oneUiFlow 4.5s ease-in-out infinite;
-    }
-
-    .promo-section {
-      width: 100%;
-      min-height: 215px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 26px 20px 30px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #ffffff 14%, #fff7ed 42%, #fdba74 74%, #dc2626 100%);
-    }
-    .promo-title { margin: 0; color: #b91c1c; font-size: clamp(17px, 2.1vw, 20px); line-height: 1.5; font-weight: 900; }
-    .promo-note { margin: 7px 0 18px; color: #57534e; font-size: 11px; }
-    .promo-button {
-      min-width: 150px; min-height: 40px; padding: 0 26px;
-      border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px;
-      background: #fff; color: #dc2626; font-size: 14px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 2px 10px rgba(153, 27, 27, .18); transition: transform .16s ease;
-    }
-    .promo-button:hover { transform: translateY(-1px); }
-
-    .footer {
-      width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center;
-      flex-wrap: wrap; gap: 24px; padding: 16px 22px; border-top: 1px solid #e5e5e5;
-      background: #f3f3f3; color: #6b7280; font-size: 12px;
-    }
-
-    /* 右侧 Note7 烟花福利 */
-    .welfare-widget {
-      position: fixed; z-index: 30; top: 50%; right: 0; display: flex;
-      flex-direction: row-reverse; align-items: center; transform: translateY(-50%); pointer-events: none;
-    }
-    .side-welfare {
-      position: relative; z-index: 2; flex: 0 0 42px; width: 42px; min-height: 168px;
-      display: flex; align-items: center; justify-content: center; padding: 16px 9px;
-      border: 1px solid rgba(239, 68, 68, .55); border-right: 0; border-radius: 14px 0 0 14px;
-      background: linear-gradient(180deg, #fef2f2 0%, #fecaca 50%, #f87171 100%);
-      color: #991b1b; font-size: 13px; font-weight: 800; line-height: 1.25; letter-spacing: 1px;
-      writing-mode: vertical-rl; text-orientation: upright; cursor: pointer; pointer-events: auto;
-      box-shadow: 0 0 14px rgba(239, 68, 68, .35); animation: welfare-bob 3s ease-in-out infinite;
-    }
-    @keyframes welfare-bob { 0%, 100% { transform: translateY(-2px) rotate(-1deg); } 50% { transform: translateY(3px) rotate(1.3deg); } }
-    .side-close { display: none; font-size: 22px; line-height: 1; font-weight: 400; }
-    .welfare-drawer {
-      width: 0; max-width: calc(100vw - 54px); height: 132px; display: flex; align-items: stretch; gap: 10px;
-      overflow: hidden; padding: 0; border: 0 solid rgba(239, 68, 68, .45); border-radius: 16px 0 0 16px;
-      background: rgba(255, 245, 245, .92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      opacity: 0; pointer-events: none; box-shadow: 0 8px 26px rgba(153, 27, 27, .18);
-      transition: width .38s cubic-bezier(.2, .75, .25, 1), padding .3s ease, opacity .22s ease;
-    }
-    .welfare-widget.is-open .welfare-drawer { width: min(500px, calc(100vw - 54px)); padding: 10px; border-width: 1px 0 1px 1px; opacity: 1; pointer-events: auto; }
-    .welfare-widget.is-open .side-welfare { min-height: 132px; padding: 8px; border-radius: 0; animation: none; transform: none; }
-    .welfare-widget.is-open .side-label { display: none; }
-    .welfare-widget.is-open .side-close { display: inline; }
-
-    /* One UI 白色背景 + 冰蓝烈焰动态流光 */
-    @keyframes oneAuroraA { 0% { transform: translate(-8%, -6%) scale(1); } 50% { transform: translate(16%, 14%) scale(1.18); } 100% { transform: translate(-4%, 20%) scale(0.96); } }
-    @keyframes oneAuroraB { 0% { transform: translate(8%, -8%) scale(1.04); } 50% { transform: translate(-16%, 14%) scale(1.2); } 100% { transform: translate(10%, 22%) scale(1); } }
-    @keyframes oneAuroraC { 0% { transform: translate(-10%, 10%) scale(0.95); } 50% { transform: translate(14%, -12%) scale(1.14); } 100% { transform: translate(-6%, -4%) scale(1.06); } }
-    .one-blob-a { animation: oneAuroraA 13s ease-in-out infinite alternate; }
-    .one-blob-b { animation: oneAuroraB 16s ease-in-out infinite alternate; }
-    .one-blob-c { animation: oneAuroraC 19s ease-in-out infinite alternate; }
-    @media (prefers-reduced-motion: reduce) {
-      .one-blob-a, .one-blob-b, .one-blob-c, .side-welfare, .oneui-flow-btn { animation: none !important; }
-    }
-    .one-glass {
-      background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 10px 32px rgba(20, 40, 160, 0.08), 0 4px 18px rgba(220, 38, 38, 0.08);
-    }
-
-    body.show-results > .top-links,
-    body.show-results > .toolbar,
-    body.show-results > .home-main,
-    body.show-results > .promo-section,
-    body.show-results > .footer,
-    body.show-results > .welfare-widget { display: none !important; }
+    body.show-results > #homeHeader,
+    body.show-results > #homeMain,
+    body.show-results > #homeFooter { display: none !important; }
 
     @media (max-width: 600px) {
-      .top-links { gap: 15px; padding: 0 16px; }
-      .toolbar { padding: 10px 16px; }
-      .sam-submit-btn { width: 92px; flex-basis: 92px; font-size: 13px; }
-      .welfare-drawer { height: 122px; }
-      .welfare-widget.is-open .side-welfare { min-height: 122px; }
+      .yandex-btn { width: 80px; flex-basis: 80px; font-size: 13px; }
     }
   </style>
 </head>
 <body>
-  <!-- 顶部导航 -->
-  <nav class="top-links" aria-label="顶部导航">
-    <a href="#" data-action="lee">李在镕爷爷</a>
-    <a href="#" data-fullapp="thermal">电池压力测试</a>
-    <a href="#" data-fullapp="airport">机场安检拦截</a>
-    <a href="#" data-fullapp="specs">Note7 参数</a>
-    <a href="#" data-fullapp="samtube">SamTube</a>
-    <a href="#" data-fullapp="sammail">SamMail</a>
-    <a href="#" data-fullapp="shop">消防商城</a>
-    <a href="#" data-fullapp="store">防爆商店</a>
-  </nav>
+  <!-- Yandex 风格极简顶栏 -->
+  <header id="homeHeader" class="w-full px-4 sm:px-8 py-3 flex items-center justify-between gap-3 border-b border-gray-100 text-xs">
+    <div class="flex items-center gap-3 sm:gap-5 overflow-x-auto whitespace-nowrap text-gray-600">
+      <button type="button" data-action="lee" class="hover:text-black font-medium">李在镕爷爷</button>
+      <button type="button" data-fullapp="specs" class="hover:text-black font-medium">Note7 参数</button>
+      <button type="button" data-fullapp="airport" class="hover:text-black font-medium">航空禁令</button>
+      <button type="button" data-fullapp="thermal" class="hover:text-black font-medium">电池压力测试</button>
+      <button type="button" data-action="apps" class="hover:text-black font-medium">全部全屏软件</button>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="tempBtn" type="button" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold transition">
+        🌡️ <span id="tempVal">68°C</span>
+      </button>
+      <button type="button" data-fullapp="bixby" class="px-3 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold transition">Bixby</button>
+    </div>
+  </header>
 
-  <!-- 工具栏 -->
-  <section class="toolbar" aria-label="快捷入口">
-    <div class="toolbar-left">
-      <button class="toolbar-button boom-ai-btn" type="button" data-fullapp="bixby">Bixby Boom AI</button>
-      <button class="toolbar-button apps-button" type="button" data-action="apps">全屏软件中心</button>
-      <button class="temp-button" id="tempBtn" type="button" title="点击给 Note 7 泼水降温">
-        <span>🌡️ 电池温度</span>
-        <span id="tempVal" class="bg-white/70 px-2 py-0.5 rounded-full text-xs">68°C</span>
+  <!-- Yendex 主体区域 -->
+  <main id="homeMain" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-12 flex flex-col items-center">
+    <!-- Yandex 风格顶部服务图标栏 -->
+    <div class="w-full max-w-[720px] flex items-center justify-between sm:justify-center gap-3 sm:gap-6 overflow-x-auto pb-5 text-[11px] text-gray-600">
+      <button type="button" data-fullapp="samtube" class="flex flex-col items-center gap-1 shrink-0 hover:text-black">
+        <span class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-base font-black">▶</span>
+        <span>烟花视频</span>
+      </button>
+      <button type="button" data-fullapp="airport" class="flex flex-col items-center gap-1 shrink-0 hover:text-black">
+        <span class="w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-base font-black">✈</span>
+        <span>机场安检</span>
+      </button>
+      <button type="button" data-fullapp="thermal" class="flex flex-col items-center gap-1 shrink-0 hover:text-black">
+        <span class="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-base font-black">🔥</span>
+        <span>引爆测试</span>
+      </button>
+      <button type="button" data-fullapp="shop" class="flex flex-col items-center gap-1 shrink-0 hover:text-black">
+        <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-base font-black">🧯</span>
+        <span>消防商城</span>
+      </button>
+      <button type="button" data-fullapp="sammail" class="flex flex-col items-center gap-1 shrink-0 hover:text-black">
+        <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-base font-black">✉</span>
+        <span>拒载邮件</span>
+      </button>
+      <button type="button" data-fullapp="store" class="flex flex-col items-center gap-1 shrink-0 hover:text-black">
+        <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base font-black">🛡</span>
+        <span>防爆商店</span>
+      </button>
+      <button type="button" data-fullapp="specs" class="flex flex-col items-center gap-1 shrink-0 hover:text-black">
+        <span class="w-10 h-10 rounded-2xl bg-zinc-900 text-white flex items-center justify-center text-base font-black">参</span>
+        <span>爆破参数</span>
       </button>
     </div>
-    <div class="text-xs text-gray-400 hidden sm:block">SamBoom 搜索引擎 v7.0 · 航空禁运纪念版</div>
-  </section>
 
-  <!-- 首页主体 -->
-  <main class="home-main">
-    <h1 class="sam-logo" aria-label="SamBoom">
-      <span class="sam-blue">Sam</span><span class="mx-1 text-4xl sm:text-5xl">💣</span><span class="sam-boom">Boom</span>
-    </h1>
+    <!-- Yendex Logo + 黄色搜索框 -->
+    <div class="w-full max-w-[720px] flex flex-col items-center space-y-4">
+      <h1 class="text-5xl sm:text-6xl font-black tracking-tight select-none" aria-label="Yendex">
+        <span class="text-[#fc3f1d]">Y</span><span class="text-zinc-900">endex</span>
+        <span class="text-xs sm:text-sm font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full align-middle ml-1">Note7 特供</span>
+      </h1>
 
-    <form class="search-form" id="homeSearchForm" action="#" method="get" role="search">
-      <div class="search-input-wrap">
-        <input class="search-input" id="homeSearchInput" type="search" name="q" placeholder="搜点什么？例如：Galaxy Note 7、登机安检、干粉灭火器..." aria-label="搜索内容" autocomplete="off" />
+      <form id="homeSearchForm" class="yandex-bar" role="search">
+        <input id="homeSearchInput" type="search" placeholder="在 Yendex 搜索：Galaxy Note 7、登机禁令、灭火器..." class="flex-1 px-4 text-sm sm:text-base text-gray-900 bg-transparent focus:outline-none min-w-0" autocomplete="off" />
+        <button type="submit" class="yandex-btn">找一下</button>
+      </form>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-gray-500">
+        <span>热搜：</span>
+        <button type="button" data-search-query="Galaxy Note 7" class="px-2.5 py-1 rounded-full bg-gray-100 hover:bg-yellow-100 hover:text-black transition">Galaxy Note 7</button>
+        <button type="button" data-search-query="民航局禁带声明" class="px-2.5 py-1 rounded-full bg-gray-100 hover:bg-yellow-100 hover:text-black transition">民航局禁带声明</button>
+        <button type="button" data-search-query="防爆沙桶推荐" class="px-2.5 py-1 rounded-full bg-gray-100 hover:bg-yellow-100 hover:text-black transition">防爆沙桶推荐</button>
       </div>
-      <button class="sam-submit-btn" type="submit">引爆一下</button>
-    </form>
 
-    <div class="quick-links" aria-label="快捷搜索">
-      <a class="quick-link" href="#" data-search-query="Galaxy Note 7">Galaxy Note 7</a>
-      <a class="quick-link" href="#" data-search-query="民航局禁带声明">民航局禁带声明</a>
-      <a class="quick-link" href="#" data-search-query="防爆沙桶推荐">防爆沙桶推荐</a>
+      <!-- 切换全新重构的 One UI 模式 -->
+      <div class="pt-1">
+        <button id="oneUiToggleBtn" type="button" class="px-6 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-extrabold shadow-lg hover:scale-[1.03] active:scale-95 transition">
+          ✦ 进入 One UI 7.0（全新单手防爆桌面）
+        </button>
+      </div>
     </div>
 
-    <div class="mt-5 flex flex-wrap justify-center gap-2.5">
-      <button id="oneUiToggleBtn" type="button" class="oneui-flow-btn px-5 py-2 rounded-full border border-red-200/80 text-slate-800 text-sm font-extrabold shadow-md hover:scale-[1.03] active:scale-95 transition">
-        ✦ 切换 One UI 7.0（高温版）
-      </button>
-    </div>
+    <!-- 原右侧边栏已移至下方：Yandex 信息流卡片样式 -->
+    <section class="w-full max-w-[720px] mt-10 space-y-3" aria-label="Note7 烟花福利与防爆信息">
+      <div class="flex items-center justify-between text-xs text-gray-400 px-1">
+        <span>Note 7 烟花福利专区（已移至下方）</span>
+        <span>实时气象：局部 Note7 阵雨伴随火花</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="rounded-2xl border border-red-200 bg-gradient-to-br from-red-50/70 to-white p-4 flex items-center justify-between gap-3 shadow-sm">
+          <div class="space-y-1 min-w-0">
+            <div class="text-xs font-extrabold text-red-700">🧯 买 Note 7 送全套防火服</div>
+            <div class="text-xs text-gray-600">附赠 5kg 干粉灭火器与防爆沙桶</div>
+          </div>
+          <button type="button" data-fullapp="shop" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shrink-0 transition">去选配</button>
+        </div>
+
+        <div class="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/70 to-white p-4 flex items-center justify-between gap-3 shadow-sm">
+          <div class="space-y-1 min-w-0">
+            <div class="text-xs font-extrabold text-amber-800">✈️ 机场安检拦截模拟</div>
+            <div class="text-xs text-gray-600">测试你能否拦住偷带 Note 7 的旅客</div>
+          </div>
+          <button type="button" data-fullapp="airport" class="px-3.5 py-2 rounded-xl bg-[#ffcc00] hover:bg-yellow-400 text-zinc-900 text-xs font-extrabold shrink-0 transition">开始安检</button>
+        </div>
+      </div>
+
+      <!-- Yandex 风底部小卡片行 -->
+      <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+        <button type="button" data-fullapp="thermal" class="p-3 rounded-xl bg-gray-50 hover:bg-gray-100 border border-gray-200 transition">
+          <div class="font-black text-red-600">88°C</div>
+          <div class="text-[11px] text-gray-500 mt-0.5">当前电池温度</div>
+        </button>
+        <button type="button" data-action="fire119" class="p-3 rounded-xl bg-gray-50 hover:bg-gray-100 border border-gray-200 transition">
+          <div class="font-black text-blue-700">119 畅通</div>
+          <div class="text-[11px] text-gray-500 mt-0.5">消防出警路况</div>
+        </button>
+        <button type="button" data-action="rivals" class="p-3 rounded-xl bg-gray-50 hover:bg-gray-100 border border-gray-200 transition">
+          <div class="font-black text-zinc-800">190+ 家</div>
+          <div class="text-[11px] text-gray-500 mt-0.5">拉黑本机航司</div>
+        </button>
+      </div>
+    </section>
   </main>
 
-  <!-- 底部促销 -->
-  <section class="promo-section" aria-label="防爆促销">
-    <h2 class="promo-title">国行尊享！即日起购买 Galaxy Note 7 免费赠送 5 公斤干粉灭火器！</h2>
-    <p class="promo-note">*本机已获全球民航“禁止携带与托运”双认证，自带野外生火与冬季暖手宝功能</p>
-    <button class="promo-button" type="button" data-action="promo">立即引爆领取</button>
-  </section>
-
-  <footer class="footer">
-    <a href="#" data-action="about">关于 SamBoom 🤔</a>
-    <a href="#" data-action="fire119">一键呼叫 119 🚒</a>
-    <a href="#" data-fullapp="airport">机场安检挑战</a>
+  <footer id="homeFooter" class="w-full py-4 px-4 border-t border-gray-200 bg-gray-50 text-center text-xs text-gray-500 flex flex-wrap items-center justify-center gap-6">
+    <button type="button" data-action="about" class="hover:text-black">关于 Yendex 🤔</button>
+    <button type="button" data-action="fire119" class="hover:text-black">一键呼叫 119 🚒</button>
+    <button type="button" data-action="rivals" class="hover:text-black">友商慰问席 🍉</button>
   </footer>
 
-  <!-- 右侧 Note7 烟花福利 -->
-  <div class="welfare-widget" id="welfareWidget">
-    <button class="side-welfare" id="welfareToggle" type="button" aria-label="展开Note7烟花福利" aria-expanded="false" aria-controls="welfareDrawer">
-      <span class="side-label">Note7烟花福利&gt;</span>
-      <span class="side-close" aria-hidden="true">×</span>
-    </button>
-    <div class="welfare-drawer" id="welfareDrawer" aria-hidden="true">
-      <section class="flex-none w-[148px] sm:w-[162px] bg-white/95 rounded-xl p-3 border border-red-200 flex flex-col items-center justify-center gap-2 text-center shadow-sm">
-        <p class="m-0 text-xs text-slate-600 font-medium leading-snug">买 Note 7 送全套防火服与防爆沙桶</p>
-        <button class="w-full py-1.5 px-2 rounded-full bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold transition" type="button" data-fullapp="shop">去选配消防包</button>
-      </section>
-      <section class="flex-1 bg-white/95 rounded-xl p-3 border border-red-200 flex flex-col items-center justify-center gap-2 text-center shadow-sm">
-        <p class="m-0 text-xs text-slate-600 font-medium leading-snug">测试你能否把 Note 7 带上飞机</p>
-        <button class="w-full py-1.5 px-2 rounded-full bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold transition" type="button" data-fullapp="airport">进入安检拦截游戏</button>
-      </section>
-    </div>
-  </div>
-
-  <!-- 全局仿 One UI 7.0 高温桌面模式 -->
-  <section id="one-ui-shell" class="hidden fixed inset-0 z-40 overflow-y-auto overflow-x-hidden bg-white text-slate-900">
-    <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0 bg-white">
-      <div class="one-blob-a absolute -top-24 -left-24 w-[58vw] h-[58vw] max-w-[680px] max-h-[680px] rounded-full bg-blue-500/30 blur-[95px]"></div>
-      <div class="one-blob-b absolute top-[12%] -right-24 w-[56vw] h-[56vw] max-w-[640px] max-h-[640px] rounded-full bg-red-500/30 blur-[100px]"></div>
-      <div class="one-blob-c absolute -bottom-24 left-[22%] w-[60vw] h-[52vw] max-w-[700px] max-h-[620px] rounded-full bg-gradient-to-tr from-amber-400/35 via-orange-400/25 to-sky-400/30 blur-[105px]"></div>
+  <!-- ========================================================= -->
+  <!-- 全新重构的 One UI 7.0 桌面（完全不同于 HarmonyOS / HyperOS） -->
+  <!-- 特点：深空夜色 + 三星单手大留白视野区 + 快捷控制方块 + 3x3大文件夹 + Now Bar + 三键导航栏 -->
+  <!-- ========================================================= -->
+  <section id="one-ui-shell" class="hidden fixed inset-0 z-40 bg-[#0b0f19] text-white flex flex-col overflow-y-auto overflow-x-hidden">
+    <!-- One UI 标志性：顶部单手留白“Viewing Area（视野区）” -->
+    <div class="px-5 sm:px-8 pt-6 pb-5 border-b border-white/10 bg-gradient-to-b from-[#1428A0]/40 via-[#0b0f19] to-[#0b0f19]">
+      <div class="max-w-4xl mx-auto flex items-end justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-bold tracking-widest text-sky-400 uppercase">SAMSUNG One UI 7.0 · Reachability Mode</div>
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tight mt-1">防爆单手桌面</h2>
+          <p class="text-xs text-zinc-400 mt-1.5">下方交互区专为单手快速把 Note 7 丢进沙桶而设计</p>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="oneClock" class="text-2xl sm:text-4xl font-black font-mono text-amber-400">13:46</div>
+          <button id="oneExitBtn" type="button" class="mt-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold transition">退出 One UI</button>
+        </div>
+      </div>
     </div>
 
-    <header class="sticky top-0 z-20 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 bg-white/60 backdrop-blur-xl border-b border-white/80 text-xs shadow-sm">
-      <div class="flex items-center gap-2 min-w-0">
-        <span id="oneClock" class="font-black text-sm text-slate-900">13:17</span>
-        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-blue-600/15 border border-blue-300/60 text-blue-800 font-bold text-[11px]">One UI 7.0 · 防爆版</span>
-        <span class="text-red-600 font-bold text-[11px]">航空禁飞</span>
-      </div>
-      <button id="oneAlertBtn" type="button" class="px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-md hover:scale-105 transition truncate max-w-[48vw]">
-        <span class="w-2 h-2 rounded-full bg-yellow-300 animate-ping shrink-0"></span>
-        <span id="oneAlertText" class="truncate">Note 7 电池温度 88°C · 高温预警</span>
-      </button>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="oneExitBtn" type="button" class="px-3 py-1 rounded-full bg-white/85 hover:bg-white border border-slate-200 text-slate-800 font-bold text-xs shadow-sm transition">退出 One UI</button>
-      </div>
-    </header>
-
-    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 space-y-5">
-      <form id="oneSearchForm" class="one-glass rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
-        <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-[#1428A0] to-red-600 text-white flex items-center justify-center text-xs font-black shrink-0 shadow">S</span>
-        <input id="oneSearchInput" type="search" placeholder="SamBoom 智慧搜索：Note 7、灭火器、机场安检..." class="flex-1 bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none min-w-0" />
-        <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#1428A0] hover:bg-blue-800 text-white text-xs font-bold shrink-0 shadow-sm transition">引爆一下</button>
-      </form>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="one-glass rounded-3xl p-4 flex flex-col justify-between space-y-3">
-          <div class="flex items-start justify-between">
-            <div>
-              <div id="oneBigTime" class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">13:17</div>
-              <div class="text-xs text-slate-500 mt-0.5">机身温度 88°C · 宜野外生火</div>
+    <!-- One UI 下半区“Interaction Area（双栏操作区）” -->
+    <div class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-5 pb-24 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+      <!-- 左栏（5列）：三星 Quick Panel 快捷控制中心 + 温度滑块 + 媒体输出 -->
+      <div class="md:col-span-5 space-y-3.5">
+        <div class="rounded-3xl bg-zinc-900/90 border border-white/10 p-4 space-y-3 oneui-glow">
+          <div class="flex items-center justify-between text-xs font-bold text-zinc-400">
+            <span>Quick Panel 快捷控制</span>
+            <span class="text-red-400">高危热能</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+            <button type="button" class="one-tile p-3 rounded-2xl bg-[#1428A0] text-white text-left space-y-1 transition" data-on="true">
+              <div class="text-base">🚒</div>
+              <div>119 专线</div>
+              <div class="text-[10px] text-blue-200 font-normal">已直连消防局</div>
+            </button>
+            <button type="button" class="one-tile p-3 rounded-2xl bg-red-600 text-white text-left space-y-1 transition" data-on="true">
+              <div class="text-base">💣</div>
+              <div>引信待命</div>
+              <div class="text-[10px] text-red-100 font-normal">随时放烟花</div>
+            </button>
+            <button type="button" class="one-tile p-3 rounded-2xl bg-zinc-800 text-zinc-300 text-left space-y-1 transition" data-on="false">
+              <div class="text-base">✈️</div>
+              <div>飞行模式</div>
+              <div class="text-[10px] text-zinc-500 font-normal">航司已封杀</div>
+            </button>
+            <button type="button" class="one-tile p-3 rounded-2xl bg-zinc-800 text-zinc-300 text-left space-y-1 transition" data-on="false">
+              <div class="text-base">⚡</div>
+              <div>25W 慢充</div>
+              <div class="text-[10px] text-zinc-500 font-normal">祖传保命功率</div>
+            </button>
+          </div>
+          <!-- 温度调节滑块 -->
+          <div class="pt-2 space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-zinc-400">电池核心温度控制</span>
+              <span id="oneSliderVal" class="font-black text-amber-400">88°C</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-300/60 text-red-700 text-[11px] font-bold">Bixby 预警</span>
-          </div>
-          <div class="rounded-2xl bg-white/75 border border-white p-3 text-xs text-slate-700 leading-relaxed">
-            “检测到您正在为 <span class="text-red-600 font-bold">Galaxy Note 7</span> 充电，已自动为您拨打物业与 119 报备。”
+            <input id="oneTempSlider" type="range" min="25" max="130" value="88" class="w-full accent-red-500 cursor-pointer" />
           </div>
         </div>
 
-        <div class="one-glass rounded-3xl p-4 space-y-3">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-800">
-            <span>One UI 散热与防爆中心</span>
-            <span class="text-red-600 text-[11px]">500g TNT 当量</span>
+        <!-- One UI 媒体控制条 -->
+        <div class="rounded-3xl bg-zinc-900/90 border border-white/10 p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[10px] text-sky-400 font-bold">媒体输出 · 本机扬声器</div>
+            <div class="text-xs font-extrabold truncate mt-0.5">Note 7 电池滋滋冒烟 ASMR.mp3</div>
           </div>
-          <div class="grid grid-cols-3 gap-2 text-[11px] font-semibold">
-            <button type="button" class="one-pill rounded-2xl py-2.5 px-2 bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-sm transition" data-on="true">过热模式</button>
-            <button type="button" class="one-pill rounded-2xl py-2.5 px-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm transition" data-on="true">泼水降温</button>
-            <button type="button" class="one-pill rounded-2xl py-2.5 px-2 bg-white/75 border border-white text-slate-700 transition" data-on="false">登机伪装</button>
-            <button type="button" class="one-pill rounded-2xl py-2.5 px-2 bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-sm transition" data-on="true">引信待命</button>
-            <button type="button" class="one-pill rounded-2xl py-2.5 px-2 bg-white/75 border border-white text-slate-700 transition" data-on="false">25W慢充</button>
-            <button type="button" id="oneBixbyBtn" class="rounded-2xl py-2.5 px-2 bg-gradient-to-r from-orange-500 to-red-600 text-white font-bold shadow-sm transition">问 Bixby</button>
-          </div>
+          <button type="button" id="onePlayBtn" class="w-9 h-9 rounded-full bg-white text-black font-black text-xs shrink-0">▶</button>
         </div>
 
-        <div class="rounded-3xl p-4 bg-gradient-to-br from-[#1428A0]/85 via-rose-600/80 to-orange-500/85 backdrop-blur-xl border border-white/60 shadow-xl text-white flex flex-col justify-between space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-black tracking-wide">Note 7 传奇烟花直通车</span>
-            <span class="text-[10px] font-bold bg-white/25 px-2 py-0.5 rounded-full">高危</span>
-          </div>
-          <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/25 p-2.5 text-xs space-y-1">
-            <div class="font-bold text-amber-300">💣 当前状态：电池鼓包率 99.9%</div>
-            <div class="text-[11px] text-white/90">全球 190 家航空公司已永久拉黑本设备</div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="oneThermalBtn" class="py-1.5 px-2 rounded-xl bg-white text-red-700 text-xs font-extrabold shadow hover:brightness-95 transition">压力引爆测试</button>
-            <button type="button" id="oneAirportBtn" class="py-1.5 px-2 rounded-xl bg-slate-900/80 text-amber-300 text-xs font-extrabold shadow hover:bg-slate-900 transition">安检拦截游戏</button>
-          </div>
-        </div>
+        <!-- Yendex 迷你搜索框 -->
+        <form id="oneSearchForm" class="flex items-stretch rounded-2xl border-2 border-[#ffcc00] bg-zinc-900 overflow-hidden">
+          <input id="oneSearchInput" type="search" placeholder="Yendex 搜索..." class="flex-1 px-3 py-2 bg-transparent text-xs text-white focus:outline-none min-w-0" />
+          <button type="submit" class="px-4 bg-[#ffcc00] text-zinc-900 text-xs font-black shrink-0">找一下</button>
+        </form>
       </div>
 
-      <div class="one-glass rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between text-xs font-bold text-slate-700 px-1">
-          <span>One UI 7.0 全屏软件生态（点击全屏运行）</span>
-          <span class="text-[11px] text-red-600">8 款防爆全屏应用</span>
+      <!-- 右栏（7列）：One UI 标志性 3x3 大文件夹 (Large Folders) -->
+      <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 大文件夹 1：防爆保命工具箱 -->
+        <div class="rounded-3xl bg-zinc-900/85 border border-white/10 p-4 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-sm font-black">防爆保命工具箱</span>
+            <span class="text-[10px] text-red-400 font-bold">4 个全屏软件</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-fullapp="thermal" class="p-3 rounded-2xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/30 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-red-600 flex items-center justify-center text-lg font-black">🔥</span>
+              <span class="text-xs font-bold">引爆测试</span>
+            </button>
+            <button type="button" data-fullapp="airport" class="p-3 rounded-2xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/30 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-amber-500 text-black flex items-center justify-center text-lg font-black">✈</span>
+              <span class="text-xs font-bold">机场安检</span>
+            </button>
+            <button type="button" data-fullapp="shop" class="p-3 rounded-2xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/30 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-[#1428A0] flex items-center justify-center text-lg font-black">🧯</span>
+              <span class="text-xs font-bold">消防商城</span>
+            </button>
+            <button type="button" data-fullapp="store" class="p-3 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/30 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-emerald-600 flex items-center justify-center text-lg font-black">🛡</span>
+              <span class="text-xs font-bold">防爆商店</span>
+            </button>
+          </div>
         </div>
-        <div id="oneAppGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-4 text-center"></div>
+
+        <!-- 大文件夹 2：吃瓜与信息中心 -->
+        <div class="rounded-3xl bg-zinc-900/85 border border-white/10 p-4 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-sm font-black">吃瓜与信息中心</span>
+            <span class="text-[10px] text-sky-400 font-bold">4 个全屏软件</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-fullapp="specs" class="p-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-sky-600 flex items-center justify-center text-lg font-black">参</span>
+              <span class="text-xs font-bold">Note7参数</span>
+            </button>
+            <button type="button" data-fullapp="bixby" class="p-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-orange-600 flex items-center justify-center text-lg font-black">AI</span>
+              <span class="text-xs font-bold">Bixby</span>
+            </button>
+            <button type="button" data-fullapp="samtube" class="p-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-rose-600 flex items-center justify-center text-lg font-black">▶</span>
+              <span class="text-xs font-bold">SamTube</span>
+            </button>
+            <button type="button" data-fullapp="sammail" class="p-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 flex flex-col items-center gap-1.5 transition">
+              <span class="w-11 h-11 rounded-[16px] bg-indigo-600 flex items-center justify-center text-lg font-black">✉</span>
+              <span class="text-xs font-bold">SamMail</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 底部 One UI Dock 栏（全端居中五列自适应） -->
-    <div class="fixed bottom-3 inset-x-0 z-20 flex justify-center px-3 pointer-events-none">
-      <div class="pointer-events-auto one-glass rounded-3xl px-2 sm:px-3.5 py-2 grid grid-cols-5 sm:flex sm:items-center gap-1 sm:gap-3 w-full max-w-[380px] sm:w-auto sm:max-w-none text-slate-800">
-        <button type="button" data-one-dock="specs" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-[#1428A0] text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">参</span>
-          <span class="text-[10px] font-semibold truncate max-w-full">Note7参数</span>
-        </button>
-        <button type="button" data-one-dock="thermal" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">爆</span>
-          <span class="text-[10px] font-semibold truncate max-w-full">引爆测试</span>
-        </button>
-        <button type="button" data-one-dock="airport" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">检</span>
-          <span class="text-[10px] font-semibold truncate max-w-full">机场安检</span>
-        </button>
-        <button type="button" data-one-dock="bixby" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-orange-500 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow">AI</span>
-          <span class="text-[10px] font-semibold truncate max-w-full">Bixby</span>
-        </button>
-        <button type="button" data-one-dock="exit" class="flex flex-col items-center justify-center gap-1 px-1 sm:px-2.5 py-1 rounded-2xl hover:bg-white/60 transition min-w-0">
-          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/85 border border-slate-200 text-slate-700 flex items-center justify-center font-black text-xs sm:text-sm shadow-sm">退</span>
-          <span class="text-[10px] font-semibold truncate max-w-full">经典模式</span>
-        </button>
+    <!-- One UI 独有底部：Now Bar 胶囊 + 三星经典三大金刚导航键 -->
+    <div class="fixed bottom-0 inset-x-0 z-20 bg-[#0b0f19]/90 backdrop-blur-xl border-t border-white/10 px-4 py-2 flex flex-col items-center gap-2">
+      <button id="oneNowBar" type="button" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-red-600 to-amber-600 text-white text-[11px] font-extrabold shadow-lg flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+        <span id="oneNowText">Now Bar：Note 7 充电中 · 随时烟花（点我切换）</span>
+      </button>
+      <div class="w-full max-w-xs flex items-center justify-around text-zinc-400 text-sm font-bold py-0.5">
+        <button type="button" data-action="apps" class="px-5 py-1 hover:text-white" title="最近任务 / 全屏软件">|||</button>
+        <button type="button" id="oneNavHome" class="px-5 py-1 hover:text-white" title="返回 Yendex 主页">○</button>
+        <button type="button" id="oneNavBack" class="px-5 py-1 hover:text-white" title="返回">‹</button>
       </div>
     </div>
   </section>
 
-  <!-- SamBoom 搜索结果页 -->
-  <section class="hidden min-h-screen bg-white" id="resultsPage" aria-label="SamBoom搜索结果" aria-hidden="true">
-    <header class="sticky top-0 z-20 w-full flex items-center gap-3 px-4 sm:px-10 py-4 bg-white/95 backdrop-blur border-b border-gray-200">
-      <button class="w-9 h-9 shrink-0 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 text-xl font-bold flex items-center justify-center transition" id="resultsBack" type="button" aria-label="返回主页">‹</button>
+  <!-- Yendex 搜索结果页 -->
+  <section class="hidden min-h-screen bg-white" id="resultsPage" aria-label="Yendex搜索结果" aria-hidden="true">
+    <header class="sticky top-0 z-20 w-full flex items-center gap-3 px-4 sm:px-10 py-3.5 bg-white/95 backdrop-blur border-b border-gray-200">
+      <button class="w-9 h-9 shrink-0 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-xl font-bold flex items-center justify-center transition" id="resultsBack" type="button" aria-label="返回主页">‹</button>
       <div class="hidden sm:flex items-center font-black text-xl tracking-tight shrink-0 mr-1 cursor-pointer" id="resultsLogoBack">
-        <span class="text-[#1428A0]">Sam</span><span class="text-red-600">Boom</span>
+        <span class="text-[#fc3f1d]">Y</span><span class="text-zinc-900">endex</span>
       </div>
-      <form class="flex-1 max-w-2xl h-11 flex items-stretch border-2 border-[#1428A0] rounded-xl overflow-hidden bg-white" id="resultsSearchForm" role="search">
-        <input class="flex-1 px-3.5 text-sm text-gray-900 focus:outline-none min-w-0" id="resultsSearchInput" type="search" placeholder="搜点什么？" aria-label="搜索内容" autocomplete="off" />
-        <button class="px-4 sm:px-5 bg-[#1428A0] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shrink-0 transition" type="submit">引爆一下</button>
+      <form class="flex-1 max-w-2xl h-10 flex items-stretch border-2 border-[#ffcc00] rounded-xl overflow-hidden bg-white" id="resultsSearchForm" role="search">
+        <input class="flex-1 px-3.5 text-sm text-gray-900 focus:outline-none min-w-0" id="resultsSearchInput" type="search" placeholder="在 Yendex 搜索..." aria-label="搜索内容" autocomplete="off" />
+        <button class="px-4 sm:px-5 bg-[#ffcc00] hover:bg-yellow-400 text-zinc-900 text-xs sm:text-sm font-extrabold shrink-0 transition" type="submit">找一下</button>
       </form>
     </header>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-6 pb-20 space-y-6">
-      <section class="rounded-2xl border border-red-200 bg-gradient-to-r from-white via-orange-50/40 to-red-50 p-5 sm:p-7 shadow-sm">
-        <h2 class="text-lg font-extrabold text-gray-900 mb-2">💣 根据 Bixby Boom 高温分析</h2>
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 py-6 pb-20 space-y-6">
+      <section class="rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50/60 via-white to-red-50/60 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">💣 Yendex · Bixby 高温摘要</h2>
         <p class="text-sm text-gray-600 leading-relaxed">
-          根据 [<span class="font-bold text-red-600 break-all" id="searchQueryEcho"></span>]，系统检测到您的手部需要瞬间升温 180°C 的温暖体验！现在下单 Galaxy Note 7 经典烟花版，立即赠送 5 公斤干粉灭火器！
+          关于 [<span class="font-bold text-red-600 break-all" id="searchQueryEcho"></span>]，系统检测到您可能需要一台随时可当暖手宝兼手雷使用的 Galaxy Note 7，目前全球 190+ 家航空公司已联合为您封存登机资格。
         </p>
-        <button type="button" data-fullapp="thermal" class="mt-3 inline-block text-sm font-bold text-red-600 underline underline-offset-4 hover:text-red-800">进入全屏电池引爆压力测试 →</button>
+        <button type="button" data-fullapp="thermal" class="mt-2.5 inline-block text-xs sm:text-sm font-bold text-red-600 underline underline-offset-4">进入全屏电池引爆压力测试 →</button>
       </section>
 
-      <section class="divide-y divide-gray-100" aria-label="赞助商搜索结果">
+      <section class="divide-y divide-gray-100" aria-label="搜索结果">
         <article class="py-4">
-          <p class="text-xs text-gray-400 mb-1">1. 民航局紧急通告</p>
+          <p class="text-xs text-gray-400 mb-1">1. 民航局安全通告</p>
           <button type="button" data-fullapp="airport" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
-            <strong class="text-[#1428A0]">[机场安检拦截中心]</strong>，严禁携带、托运 Galaxy Note 7 登机，违者直接派消防车护送
+            <strong class="text-blue-700">[机场安检拦截中心]</strong>，严禁携带、托运 Galaxy Note 7 登机，违者消防车直接护送
           </button>
         </article>
         <article class="py-4">
-          <p class="text-xs text-gray-400 mb-1">2. 赞助商：SamTube 烟花频道</p>
+          <p class="text-xs text-gray-400 mb-1">2. SamTube 烟花频道</p>
           <button type="button" data-fullapp="samtube" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
-            <strong class="text-[#1428A0]">[SamTube]</strong>，实测：给 Note 7 充一晚上电，第二天小区物业以为提前过年了
+            <strong class="text-blue-700">[SamTube]</strong>，实测：给 Note 7 充一晚上电，第二天小区物业以为提前过年了
           </button>
         </article>
         <article class="py-4">
-          <p class="text-xs text-gray-400 mb-1">3. 赞助商：Bixby Boom AI</p>
+          <p class="text-xs text-gray-400 mb-1">3. Bixby Boom AI</p>
           <button type="button" data-fullapp="bixby" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
-            <strong class="text-[#1428A0]">[Bixby 语音助手]</strong>，每次唤醒都会真诚建议你先把手机丢进沙桶里
+            <strong class="text-blue-700">[Bixby 语音助手]</strong>，每次唤醒都会真诚建议你先把手机丢进沙桶里
           </button>
         </article>
         <article class="py-4">
-          <p class="text-xs text-gray-400 mb-1">4. 赞助商：SamMail 邮箱</p>
+          <p class="text-xs text-gray-400 mb-1">4. SamMail 邮箱</p>
           <button type="button" data-fullapp="sammail" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
-            <strong class="text-[#1428A0]">[SamMail]</strong>，您有 50,000 封来自全球航空公司与消防局的拒载通知
+            <strong class="text-blue-700">[SamMail]</strong>，您有 50,000 封来自航空公司与物业的拒载/警告通知
           </button>
         </article>
         <article class="py-4">
-          <p class="text-xs text-gray-400 mb-1">5. 赞助商：Note 7 消防商城</p>
+          <p class="text-xs text-gray-400 mb-1">5. Note 7 消防商城</p>
           <button type="button" data-fullapp="shop" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
-            <strong class="text-[#1428A0]">[官方消防选配]</strong>，买手机必选 10L 干粉灭火器 + 28 公斤防爆装甲箱
+            <strong class="text-blue-700">[官方消防选配]</strong>，买手机必选 28 公斤防爆装甲手机壳 + 消防员待命套餐
           </button>
         </article>
         <article class="py-4">
-          <p class="text-xs text-gray-400 mb-1">6. 友商吃瓜围观席</p>
+          <p class="text-xs text-gray-400 mb-1">6. 友商吃瓜席</p>
           <button type="button" data-action="rivals" class="text-left text-sm sm:text-base text-gray-800 hover:underline">
-            <strong class="text-[#1428A0]">[华为 & 苹果联合慰问]</strong>，至少我们的手机不会在兜里当烟花放
+            <strong class="text-blue-700">[华为 & 苹果联合慰问]</strong>，至少我们的手机不会在兜里放烟花
           </button>
         </article>
-      </section>
-
-      <section class="rounded-3xl border border-red-200 bg-gradient-to-br from-white via-orange-50/40 to-red-100 p-8 sm:p-10 text-center shadow-md space-y-3">
-        <h2 class="text-2xl sm:text-3xl font-black text-red-700">Galaxy Note 7 烟花典藏版限时返场！</h2>
-        <p class="text-xs text-gray-500">每晚充电 10 分钟后随机引爆</p>
-        <p class="text-base sm:text-lg font-bold text-gray-700 max-w-2xl mx-auto">3500mAh 电池迸发 500g TNT 级能量，让友商彻底震撼。</p>
-        <button class="px-8 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-extrabold shadow transition" type="button" data-fullapp="thermal">立即测试引爆威力</button>
       </section>
     </div>
   </section>
 
-  <!-- 全屏软件运行容器 -->
+  <!-- 全屏软件容器 -->
   <div id="fullAppViewer" class="hidden fixed inset-0 z-50 bg-slate-950 flex flex-col">
     <div class="h-12 px-3 sm:px-5 bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between gap-3 shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <button id="fullAppBackBtn" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold shrink-0 transition">← 返回</button>
         <span id="fullAppTitle" class="text-sm font-extrabold truncate">全屏软件</span>
       </div>
-      <div id="fullAppUrl" class="hidden sm:block text-[11px] font-mono text-slate-400 bg-slate-800/80 px-3 py-1 rounded-full truncate max-w-xs">https://samboom.com</div>
+      <div id="fullAppUrl" class="hidden sm:block text-[11px] font-mono text-slate-400 bg-slate-800/80 px-3 py-1 rounded-full truncate max-w-xs">https://yendex.samboom.com</div>
       <button id="fullAppCloseBtn" type="button" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold shrink-0 transition">关闭软件</button>
     </div>
     <iframe id="fullAppFrame" class="flex-1 w-full h-full border-0 bg-white" title="全屏软件视图"></iframe>
@@ -565,7 +449,7 @@
     document.getElementById('tempBtn').addEventListener('click', () => {
       if (curTemp >= 95) {
         curTemp = 45;
-        showToast('💦 已泼一桶冷水降温至 45°C，暂时不会炸！');
+        showToast('💦 已泼冰水降温至 45°C，暂时不会炸！');
       } else {
         curTemp += 15;
         showToast(`🔥 电池升温至 ${curTemp}°C！接近 Note 7 临界点`);
@@ -606,16 +490,6 @@
       item.addEventListener('click', e => { e.preventDefault(); openResults(item.dataset.searchQuery); });
     });
 
-    // ---------- 右侧抽屉 ----------
-    const welfareWidget = document.getElementById('welfareWidget');
-    const welfareToggle = document.getElementById('welfareToggle');
-    const welfareDrawer = document.getElementById('welfareDrawer');
-    welfareToggle.addEventListener('click', () => {
-      const isOpen = welfareWidget.classList.toggle('is-open');
-      welfareToggle.setAttribute('aria-expanded', String(isOpen));
-      welfareDrawer.setAttribute('aria-hidden', String(!isOpen));
-    });
-
     // ---------- 8 大全屏软件 ----------
     const fullAppViewer = document.getElementById('fullAppViewer');
     const fullAppTitle = document.getElementById('fullAppTitle');
@@ -632,7 +506,7 @@
     const FULL_APPS = {
       thermal: {
         title: 'Note 7 电池压力与引爆实验室',
-        url: 'https://boom.samboom.com/thermal-test',
+        url: 'https://boom.yendex.com/thermal-test',
         html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
         <style>@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-6px,4px)}50%{transform:translate(6px,-4px)}75%{transform:translate(-4px,-5px)}}.shake{animation:shake 0.18s infinite;}</style></head>
         <body class="bg-zinc-950 text-white min-h-screen flex items-center justify-center p-4 font-sans">
@@ -655,19 +529,9 @@
               document.getElementById('temp').textContent = t+'°C';
               document.getElementById('bar').style.width = Math.min(100, (t/130)*100)+'%';
               const box=document.getElementById('box'), em=document.getElementById('emoji'), st=document.getElementById('status');
-              if(t>=120){
-                box.classList.add('shake','border-red-500'); em.textContent='💥🔥🎆';
-                document.getElementById('temp').className='text-5xl font-black text-red-500';
-                st.textContent='BOOM！！恭喜您成功把 Galaxy Note 7 当成手雷引爆！楼下消防车已在路上！';
-              } else if(t>=85){
-                box.classList.remove('shake'); em.textContent='🥵🔋';
-                document.getElementById('temp').className='text-5xl font-black text-orange-400';
-                st.textContent='警告：电池已开始明显鼓包，建议立刻扔进防爆沙桶！';
-              } else {
-                box.classList.remove('shake','border-red-500'); em.textContent='📱';
-                document.getElementById('temp').className='text-5xl font-black text-amber-400';
-                st.textContent='当前温度可控，但随时可能“给大家拜个早年”。';
-              }
+              if(t>=120){ box.classList.add('shake','border-red-500'); em.textContent='💥🔥🎆'; document.getElementById('temp').className='text-5xl font-black text-red-500'; st.textContent='BOOM！！恭喜您成功把 Galaxy Note 7 当成手雷引爆！楼下消防车已在路上！'; }
+              else if(t>=85){ box.classList.remove('shake'); em.textContent='🥵🔋'; document.getElementById('temp').className='text-5xl font-black text-orange-400'; st.textContent='警告：电池已开始明显鼓包，建议立刻扔进防爆沙桶！'; }
+              else { box.classList.remove('shake','border-red-500'); em.textContent='📱'; document.getElementById('temp').className='text-5xl font-black text-amber-400'; st.textContent='当前温度可控，但随时可能“给大家拜个早年”。'; }
             }
             document.querySelectorAll('.heat').forEach(b=>b.onclick=()=>{ t=Math.min(140, t+Number(b.dataset.d)); update(); });
             document.getElementById('cool').onclick=()=>{ t=Math.max(25, t-40); update(); };
@@ -677,7 +541,7 @@
       },
       airport: {
         title: '民航安检拦截模拟器 · 严防 Note 7 登机',
-        url: 'https://airport.samboom.com/security',
+        url: 'https://airport.yendex.com/security',
         html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
         <body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-4 font-sans">
           <div class="max-w-lg w-full rounded-3xl bg-slate-800 border border-slate-700 p-6 space-y-5 text-center shadow-2xl">
@@ -698,39 +562,18 @@
             <button id="start" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-xs">启动 / 下一件行李</button>
           </div>
           <script>
-            const ITEMS = [
-              {icon:'💣📱', name:'Galaxy Note 7（伪装成充电宝）', danger:true},
-              {icon:'🍎', name:'iPhone 18（仅充电慢，不爆炸）', danger:false},
-              {icon:'🔥📱', name:'三星 Note 7 烟花典藏版', danger:true},
-              {icon:'📡', name:'华为 MateX999（4109倍望远镜）', danger:false},
-              {icon:'🍲', name:'小米 SU67 车载高压锅', danger:false},
-              {icon:'🧨📱', name:'撕掉 Logo 的 Note 7', danger:true}
-            ];
+            const ITEMS=[{icon:'💣📱',name:'Galaxy Note 7（伪装成充电宝）',danger:true},{icon:'🍎',name:'iPhone 18（仅充电慢，不爆炸）',danger:false},{icon:'🔥📱',name:'三星 Note 7 烟花典藏版',danger:true},{icon:'📡',name:'华为 MateX999（4109倍望远镜）',danger:false},{icon:'🍲',name:'小米 SU67 车载高压锅',danger:false},{icon:'🧨📱',name:'撕掉 Logo 的 Note 7',danger:true}];
             let cur=null, score=0, miss=0;
-            function next(){
-              cur = ITEMS[Math.floor(Math.random()*ITEMS.length)];
-              document.getElementById('icon').textContent=cur.icon;
-              document.getElementById('label').textContent=cur.name;
-            }
+            function next(){ cur=ITEMS[Math.floor(Math.random()*ITEMS.length)]; document.getElementById('icon').textContent=cur.icon; document.getElementById('label').textContent=cur.name; }
             document.getElementById('start').onclick=next;
-            document.getElementById('pass').onclick=()=>{
-              if(!cur) return;
-              if(cur.danger){ miss++; document.getElementById('miss').textContent=miss; document.getElementById('fb').textContent='💥 糟糕！你把 Note 7 放上飞机了，机舱已燃起烟花！'; }
-              else { score+=10; document.getElementById('sc').textContent=score; document.getElementById('fb').textContent='✓ 安全放行，得分 +10'; }
-              next();
-            };
-            document.getElementById('ban').onclick=()=>{
-              if(!cur) return;
-              if(cur.danger){ score+=20; document.getElementById('sc').textContent=score; document.getElementById('fb').textContent='🧯 成功拦截 Note 7！得分 +20'; }
-              else { document.getElementById('fb').textContent='⚠️ 误伤友商设备！不过安全第一，继续！'; }
-              next();
-            };
+            document.getElementById('pass').onclick=()=>{ if(!cur)return; if(cur.danger){miss++;document.getElementById('miss').textContent=miss;document.getElementById('fb').textContent='💥 糟糕！你把 Note 7 放上飞机了，机舱已燃起烟花！';}else{score+=10;document.getElementById('sc').textContent=score;document.getElementById('fb').textContent='✓ 安全放行，得分 +10';} next(); };
+            document.getElementById('ban').onclick=()=>{ if(!cur)return; if(cur.danger){score+=20;document.getElementById('sc').textContent=score;document.getElementById('fb').textContent='🧯 成功拦截 Note 7！得分 +20';}else{document.getElementById('fb').textContent='⚠️ 误伤友商设备！不过安全第一，继续！';} next(); };
           <\/script>
         </body></html>`
       },
       specs: {
         title: 'Note 7 爆破硬件参数中心',
-        url: 'https://specs.samboom.com/',
+        url: 'https://specs.yendex.com/',
         html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
         <body class="bg-[#0e0f12] text-zinc-100 min-h-screen p-4 sm:p-8 font-sans">
           <div class="max-w-3xl mx-auto space-y-5">
@@ -741,21 +584,14 @@
             <div id="list" class="space-y-4"></div>
           </div>
           <script>
-            const DATA = [
-              { id:'n7', name:'Galaxy Note 7（传奇烟花版）', date:'2016年8月19日（全球召回日）', specs:[['电池容量','3500mAh（实际等效 500g TNT 炸药）'],['工作温度','待机 65°C，充电 180°C，随时自带烤肉模式'],['航空认证','全球 190+ 家航空公司联合禁止登机与托运'],['包装清单','主机 x1、S-Pen x1、5kg 干粉灭火器 x1、防爆沙桶 x1']] },
-              { id:'s25', name:'Galaxy S25 Ultra（祖传慢充版）', date:'2025年1月23日', specs:[['充电功率','祖传 25W/45W（一朝被蛇咬，十年不敢提快充）'],['AI 功能','Galaxy AI（自动帮你把 Note 7 照片 P 成普通手机）']] },
-              { id:'fold', name:'Galaxy Z Fold 99（深渊折痕版）', date:'2026年7月10日', specs:[['折痕深度','2.4 毫米，下雨天可以在屏幕中间养小金鱼'],['散热','吸取 Note 7 教训，CPU 降频到计算器水平']] }
+            const DATA=[
+              {id:'n7',name:'Galaxy Note 7（传奇烟花版）',date:'2016年8月19日（全球召回日）',specs:[['电池容量','3500mAh（实际等效 500g TNT 炸药）'],['工作温度','待机 65°C，充电 180°C，随时自带烤肉模式'],['航空认证','全球 190+ 家航空公司联合禁止登机与托运'],['包装清单','主机 x1、S-Pen x1、5kg 干粉灭火器 x1、防爆沙桶 x1']]},
+              {id:'s25',name:'Galaxy S25 Ultra（祖传慢充版）',date:'2025年1月23日',specs:[['充电功率','祖传 25W/45W（一朝被蛇咬，十年不敢提快充）'],['AI 功能','Galaxy AI（自动帮你把 Note 7 照片 P 成普通手机）']]},
+              {id:'fold',name:'Galaxy Z Fold 99（深渊折痕版）',date:'2026年7月10日',specs:[['折痕深度','2.4 毫米，下雨天可以在屏幕中间养小金鱼'],['散热','吸取 Note 7 教训，CPU 降频到计算器水平']]}
             ];
-            const openSet = new Set(['n7']);
+            const openSet=new Set(['n7']);
             function render(){
-              document.getElementById('list').innerHTML = DATA.map(d => {
-                const on = openSet.has(d.id);
-                return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 space-y-3">' +
-                  '<div class="flex items-center justify-between gap-3"><div><div class="text-lg font-black text-white">'+d.name+'</div><div class="text-xs text-zinc-400 mt-0.5">发布时间：'+d.date+'</div></div>' +
-                  '<button data-id="'+d.id+'" class="tg px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shrink-0">'+(on?'收起参数':'查看参数')+'</button></div>' +
-                  (on ? '<div class="pt-3 border-t border-zinc-800 space-y-2 text-sm">'+d.specs.map(s=>'<div><span class="text-amber-400 font-bold">'+s[0]+'：</span><span class="text-zinc-200">'+s[1]+'</span></div>').join('')+'</div>' : '') +
-                '</div>';
-              }).join('');
+              document.getElementById('list').innerHTML=DATA.map(d=>{ const on=openSet.has(d.id); return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 space-y-3"><div class="flex items-center justify-between gap-3"><div><div class="text-lg font-black text-white">'+d.name+'</div><div class="text-xs text-zinc-400 mt-0.5">发布时间：'+d.date+'</div></div><button data-id="'+d.id+'" class="tg px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shrink-0">'+(on?'收起参数':'查看参数')+'</button></div>'+(on?'<div class="pt-3 border-t border-zinc-800 space-y-2 text-sm">'+d.specs.map(s=>'<div><span class="text-amber-400 font-bold">'+s[0]+'：</span><span class="text-zinc-200">'+s[1]+'</span></div>').join('')+'</div>':'')+'</div>'; }).join('');
               document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{ const id=b.dataset.id; openSet.has(id)?openSet.delete(id):openSet.add(id); render(); });
             }
             render();
@@ -764,7 +600,7 @@
       },
       bixby: {
         title: 'Bixby Boom AI · 消防安全顾问',
-        url: 'https://bixby.samboom.com/chat',
+        url: 'https://bixby.yendex.com/chat',
         html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
         <body class="bg-slate-950 text-slate-100 h-screen flex flex-col font-sans">
           <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900">
@@ -790,18 +626,9 @@
           </form>
           <script>
             const chat=document.getElementById('chat');
-            const ans = [
-              q => '关于「'+q+'」：首先请您先把 Note 7 放进防爆沙桶！民航局规定本机禁止登机、禁止托运、禁止靠近加油站。',
-              q => '「'+q+'」的官方解释是：这不是电池爆炸，这是三星工程师为您准备的“沉浸式 4D 烟花特效”，暖手效果一流！',
-              q => '针对「'+q+'」，Bixby 已为您自动拨打 119 并下单 5 公斤干粉灭火器，祝您平安！'
-            ];
+            const ans=[q=>'关于「'+q+'」：首先请您先把 Note 7 放进防爆沙桶！民航局规定本机禁止登机、禁止托运、禁止靠近加油站。',q=>'「'+q+'」的官方解释是：这不是电池爆炸，这是三星工程师为您准备的“沉浸式 4D 烟花特效”，暖手效果一流！',q=>'针对「'+q+'」，Bixby 已为您自动拨打 119 并下单 5 公斤干粉灭火器，祝您平安！'];
             let i=0;
-            function send(q){
-              if(!q.trim()) return;
-              chat.innerHTML+='<div class="flex justify-end"><div class="bg-[#1428A0] text-white px-4 py-2.5 rounded-2xl text-sm">'+q+'</div></div>';
-              const r = ans[i++%ans.length](q);
-              setTimeout(()=>{ chat.innerHTML+='<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-sm"><div class="text-xs font-bold text-red-400 mb-1">Bixby</div>'+r+'</div>'; chat.scrollTop=chat.scrollHeight; }, 220);
-            }
+            function send(q){ if(!q.trim())return; chat.innerHTML+='<div class="flex justify-end"><div class="bg-[#1428A0] text-white px-4 py-2.5 rounded-2xl text-sm">'+q+'</div></div>'; const r=ans[i++%ans.length](q); setTimeout(()=>{ chat.innerHTML+='<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-sm"><div class="text-xs font-bold text-red-400 mb-1">Bixby</div>'+r+'</div>'; chat.scrollTop=chat.scrollHeight; },220); }
             document.getElementById('f').onsubmit=e=>{ e.preventDefault(); const el=document.getElementById('inp'); send(el.value); el.value=''; };
             document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>send(b.textContent));
             document.getElementById('clr').onclick=()=>chat.innerHTML='<div class="text-center text-xs text-slate-500 py-8">已清空，请注意防爆。</div>';
@@ -842,7 +669,7 @@
       },
       shop: {
         title: 'Note 7 官方消防选配商城',
-        url: 'https://shop.samboom.com/note7',
+        url: 'https://shop.yendex.com/note7',
         html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
         <body class="bg-white text-slate-900 min-h-screen p-4 sm:p-8 font-sans">
           <div class="max-w-2xl mx-auto space-y-5">
@@ -851,7 +678,7 @@
               <h1 class="text-2xl font-black">选配您的 Note 7 消防安全套装</h1>
             </div>
             <div class="space-y-2.5 text-xs">
-              <label class="flex items-center justify-between p-3.5 rounded-xl border"><span class="font-bold"><input type="checkbox" class="opt mr-2" data-p="0" checked disabled> 5kg 干粉灭火器（免费赠送）</span><span class="text-emerald-600 font-bold">¥0</span></label>
+              <label class="flex items-center justify-between p-3.5 rounded-xl border"><span class="font-bold"><input type="checkbox" class="opt mr-2" data-p="0" checked disabled> 5kg 干粉灭火器（随箱标配）</span><span class="text-emerald-600 font-bold">¥0</span></label>
               <label class="flex items-center justify-between p-3.5 rounded-xl border cursor-pointer"><span><input type="checkbox" class="opt mr-2" data-p="1299" checked> 28kg 军工级防爆装甲手机壳</span><span class="text-red-600 font-bold">+¥1,299</span></label>
               <label class="flex items-center justify-between p-3.5 rounded-xl border cursor-pointer"><span><input type="checkbox" class="opt mr-2" data-p="2999"> 消防员楼下 24 小时待命套餐</span><span class="text-red-600 font-bold">+¥2,999</span></label>
             </div>
@@ -871,7 +698,7 @@
       },
       sammail: {
         title: 'SamMail · 50,000 封拒载与召回邮件',
-        url: 'https://mail.samboom.com/inbox',
+        url: 'https://mail.yendex.com/inbox',
         html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
         <body class="bg-slate-100 text-slate-900 h-screen flex flex-col font-sans">
           <header class="bg-white border-b px-5 h-14 flex items-center justify-between"><div class="font-black text-lg text-[#1428A0]">SamMail <span class="text-xs text-red-500">50,000+ 紧急警告</span></div></header>
@@ -880,11 +707,7 @@
             <div id="det" class="md:col-span-2 bg-white rounded-2xl border p-5 overflow-y-auto text-sm"></div>
           </div>
           <script>
-            const MS=[
-              {f:'民航安全局',s:'严禁携带 Note 7 登机通知',t:'刚刚',b:'尊敬的旅客：不论您是否已关机、是否拆除了三星标，Galaxy Note 7 均禁止随身携带或托运。'},
-              {f:'小区物业处',s:'请勿在地下车库为 Note 7 充电',t:'1小时前',b:'昨日 3 号楼业主给 Note 7 充电引发烟雾报警器集体合唱，请自觉移步空旷操场充电。'},
-              {f:'三星官方召回办',s:'诚邀您寄回 Note 7（请使用防爆箱）',t:'昨天',b:'我们免费为您提供三层隔热防爆箱与防静电手套，请务必使用陆运寄回。'}
-            ];
+            const MS=[{f:'民航安全局',s:'严禁携带 Note 7 登机通知',t:'刚刚',b:'尊敬的旅客：不论您是否已关机、是否拆除了三星标，Galaxy Note 7 均禁止随身携带或托运。'},{f:'小区物业处',s:'请勿在地下车库为 Note 7 充电',t:'1小时前',b:'昨日 3 号楼业主给 Note 7 充电引发烟雾报警器集体合唱，请自觉移步空旷操场充电。'},{f:'三星官方召回办',s:'诚邀您寄回 Note 7（请使用防爆箱）',t:'昨天',b:'我们免费为您提供三层隔热防爆箱与防静电手套，请务必使用陆运寄回。'}];
             document.getElementById('list').innerHTML=MS.map((m,i)=>'<button data-i="'+i+'" class="mr w-full text-left p-3.5 hover:bg-red-50"><div class="text-xs text-slate-400">'+m.f+' · '+m.t+'</div><div class="font-bold text-sm mt-1">'+m.s+'</div></button>').join('');
             document.querySelectorAll('.mr').forEach(b=>b.onclick=()=>{ const m=MS[b.dataset.i]; document.getElementById('det').innerHTML='<h2 class="text-lg font-black">'+m.s+'</h2><div class="text-xs text-slate-400 mt-1 mb-4">'+m.f+'</div><p class="leading-relaxed">'+m.b+'</p>'; });
             document.querySelector('.mr').click();
@@ -893,7 +716,7 @@
       },
       store: {
         title: '三星防爆应用商店',
-        url: 'https://store.samboom.com/',
+        url: 'https://store.yendex.com/',
         html: `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.tailwindcss.com/3.4.17"><\/script></head>
         <body class="bg-slate-50 p-4 sm:p-8 font-sans">
           <div class="max-w-3xl mx-auto space-y-5">
@@ -942,12 +765,10 @@
         openAppModal('华为 & 苹果联合吃瓜', '<p class="text-sm font-bold text-blue-700">友商表示：虽然我们互相嘲讽，但至少我们的手机不会在充电时变成烟花。</p>');
       } else if (act === 'fire119') {
         openAppModal('119 消防联动中心 🚒', '<p class="text-sm font-bold text-red-600">已为您预留消防车优先出警通道！请立刻将 Note 7 放入沙桶中。</p>');
-      } else if (act === 'promo') {
-        openAppModal('灭火器大礼包已领取', '<p class="text-sm font-bold text-red-600">恭喜获得 5kg 干粉灭火器 + 航空禁运纪念证书！</p>');
       } else if (act === 'about') {
-        openAppModal('关于 SamBoom', '<p class="text-sm">SamBoom 是一款讽刺三星 Galaxy Note 7 电池爆炸事件与祖传慢充的整活网页，内置 One UI 高温模式与 8 款全屏软件。</p>');
+        openAppModal('关于 Yendex（三爆搜索）', '<p class="text-sm">Yendex 采用 Yandex 黄色搜索栏风格，讽刺三星 Note 7 爆炸事件，内置全新独创的三星 One UI 7.0 单手防爆桌面与 8 款全屏软件。</p>');
       } else if (act === 'apps') {
-        openAppModal('SamBoom 全屏软件中心', `
+        openAppModal('Yendex 全屏软件中心', `
           <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
             <button type="button" onclick="openFullApp('thermal')" class="p-3 rounded-xl bg-red-50 text-red-700">🔥 电池引爆测试</button>
             <button type="button" onclick="openFullApp('airport')" class="p-3 rounded-xl bg-amber-50 text-amber-800">✈️ 机场安检拦截</button>
@@ -965,12 +786,10 @@
       el.addEventListener('click', e => { if (el.tagName === 'A') e.preventDefault(); handleAction(el.dataset.action); });
     });
 
-    // ---------- One UI 7.0 高温模式 ----------
+    // ---------- 全新重构的 One UI 7.0 逻辑 ----------
     function updateOneClock() {
       const now = new Date();
-      const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      document.getElementById('oneClock').textContent = t;
-      document.getElementById('oneBigTime').textContent = t;
+      document.getElementById('oneClock').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     }
     updateOneClock();
     setInterval(updateOneClock, 15000);
@@ -982,89 +801,67 @@
       if (on) {
         closeResults();
         shell.classList.remove('hidden');
-        btn.textContent = '✦ One UI 7.0: 高温运行中';
+        btn.textContent = '✦ One UI 7.0: 单手桌面运行中';
         updateOneClock();
       } else {
         shell.classList.add('hidden');
-        btn.textContent = '✦ 切换 One UI 7.0（高温版）';
+        btn.textContent = '✦ 进入 One UI 7.0（全新单手防爆桌面）';
       }
     }
     document.getElementById('oneUiToggleBtn').addEventListener('click', () => setOneUiMode(!oneUiActive));
     document.getElementById('oneExitBtn').addEventListener('click', () => setOneUiMode(false));
+    document.getElementById('oneNavHome').addEventListener('click', () => setOneUiMode(false));
+    document.getElementById('oneNavBack').addEventListener('click', () => setOneUiMode(false));
+
     document.getElementById('oneSearchForm').addEventListener('submit', e => {
       e.preventDefault();
       openResults(document.getElementById('oneSearchInput').value);
     });
 
-    const alertMsgs = ['Note 7 电池温度 88°C · 高温预警', '民航局提醒：请勿携带本机登机', '附近 500 米消防车已待命', '祖传 25W 慢充稳定运行中'];
-    let aIdx = 0;
-    document.getElementById('oneAlertBtn').addEventListener('click', () => {
-      aIdx = (aIdx + 1) % alertMsgs.length;
-      document.getElementById('oneAlertText').textContent = alertMsgs[aIdx];
-      showToast('高温状态栏已更新');
-    });
-
-    document.querySelectorAll('.one-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        const on = pill.dataset.on === 'true';
-        pill.dataset.on = String(!on);
-        pill.className = !on
-          ? 'one-pill rounded-2xl py-2.5 px-2 bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-sm transition'
-          : 'one-pill rounded-2xl py-2.5 px-2 bg-white/75 border border-white text-slate-700 transition';
+    // One UI Quick Panel 磁贴切换
+    document.querySelectorAll('.one-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const on = tile.dataset.on === 'true';
+        tile.dataset.on = String(!on);
+        tile.className = !on
+          ? 'one-tile p-3 rounded-2xl bg-[#1428A0] text-white text-left space-y-1 transition'
+          : 'one-tile p-3 rounded-2xl bg-zinc-800 text-zinc-300 text-left space-y-1 transition';
       });
     });
 
-    document.getElementById('oneBixbyBtn').addEventListener('click', () => openFullApp('bixby'));
-    document.getElementById('oneThermalBtn').addEventListener('click', () => openFullApp('thermal'));
-    document.getElementById('oneAirportBtn').addEventListener('click', () => openFullApp('airport'));
+    // One UI 温度滑块
+    document.getElementById('oneTempSlider').addEventListener('input', e => {
+      const v = Number(e.target.value);
+      const lbl = document.getElementById('oneSliderVal');
+      lbl.textContent = `${v}°C`;
+      if (v >= 115) {
+        lbl.className = 'font-black text-red-500';
+        document.getElementById('oneNowText').textContent = `Now Bar：🔥 ${v}°C！即将引爆 Note 7！`;
+      } else {
+        lbl.className = 'font-black text-amber-400';
+        document.getElementById('oneNowText').textContent = `Now Bar：Note 7 当前温度 ${v}°C`;
+      }
+    });
 
-    (function () {
-      const oneApps = [
-        { label: 'Note7参数', badge: '参', color: 'from-[#1428A0] to-blue-600', full: 'specs' },
-        { label: '引爆测试', badge: '爆', color: 'from-red-500 to-orange-600', full: 'thermal' },
-        { label: '机场安检', badge: '检', color: 'from-amber-400 to-orange-600', full: 'airport' },
-        { label: 'Bixby AI', badge: 'AI', color: 'from-orange-500 to-red-600', full: 'bixby' },
-        { label: 'SamTube', badge: 'T', color: 'from-rose-500 to-red-700', full: 'samtube' },
-        { label: '消防商城', badge: '车', color: 'from-blue-600 to-indigo-700', full: 'shop' },
-        { label: 'SamMail', badge: 'M', color: 'from-sky-500 to-blue-700', full: 'sammail' },
-        { label: '防爆商店', badge: '市', color: 'from-emerald-500 to-teal-600', full: 'store' },
-        { label: '李在镕', badge: '李', color: 'from-slate-600 to-slate-800', act: 'lee' },
-        { label: '呼叫119', badge: '火', color: 'from-red-600 to-rose-800', act: 'fire119' },
-        { label: '灭火器礼', badge: '礼', color: 'from-orange-400 to-red-500', act: 'promo' },
-        { label: '退出UI', badge: '退', color: 'from-slate-500 to-slate-700', act: 'exit' },
-      ];
-      const grid = document.getElementById('oneAppGrid');
-      oneApps.forEach(app => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'flex flex-col items-center gap-1.5 p-1.5 sm:p-2 rounded-2xl hover:bg-white/60 active:scale-95 transition min-w-0';
-        btn.innerHTML = `<span class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${app.color} flex items-center justify-center text-white font-black text-base sm:text-lg shadow-lg border border-white/40">${app.badge}</span><span class="text-[11px] sm:text-xs font-semibold text-slate-800 truncate max-w-full">${app.label}</span>`;
-        btn.addEventListener('click', () => {
-          if (app.full) openFullApp(app.full);
-          else if (app.act === 'exit') setOneUiMode(false);
-          else handleAction(app.act);
-        });
-        grid.appendChild(btn);
-      });
+    // 媒体按钮 & Now Bar 切换
+    let playing = false;
+    document.getElementById('onePlayBtn').addEventListener('click', e => {
+      playing = !playing;
+      e.target.textContent = playing ? '⏸' : '▶';
+      showToast(playing ? '🔊 正在播放：电池滋滋冒烟 ASMR' : '⏸ 已暂停冒烟');
+    });
 
-      document.querySelectorAll('[data-one-dock]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const act = btn.dataset.oneDock;
-          if (act === 'exit') setOneUiMode(false);
-          else openFullApp(act);
-        });
-      });
-    })();
+    const nowMsgs = ['Now Bar：Note 7 充电中 · 随时烟花（点我切换）', 'Now Bar：190 家航司已永久拉黑本机', 'Now Bar：5kg 干粉灭火器已就位'];
+    let nIdx = 0;
+    document.getElementById('oneNowBar').addEventListener('click', () => {
+      nIdx = (nIdx + 1) % nowMsgs.length;
+      document.getElementById('oneNowText').textContent = nowMsgs[nIdx];
+    });
 
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       if (!fullAppViewer.classList.contains('hidden')) { closeFullApp(); return; }
       if (!appModal.classList.contains('hidden')) { closeAppModal(); return; }
-      if (welfareWidget.classList.contains('is-open')) {
-        welfareWidget.classList.remove('is-open');
-        welfareToggle.setAttribute('aria-expanded', 'false');
-        welfareDrawer.setAttribute('aria-hidden', 'true');
-      }
     });
   </script>
 </body>
